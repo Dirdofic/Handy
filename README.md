@@ -1,11 +1,21 @@
 # Handy
 
-Russian-first mobile PWA for handwritten-style A4 documents.
+Mobile-first Russian PWA for creating handwritten-style A4 documents from imported fonts.
 
-Features: paste/type text, import TXT, upload multiple local TTF/OTF/WOFF2 fonts, handwriting controls, visual fraction builder and lightweight LaTeX input, multi-page PDF export, local profiles, Android PWA install and offline app shell.
+## Included
+- Text editor with clipboard paste and UTF-8 TXT import.
+- Local TTF/OTF/WOFF/WOFF2 font import stored in IndexedDB.
+- Multiple named settings profiles with JSON export/import.
+- Handwriting preview with font size, line spacing, slant, spacing, ink and paper controls.
+- Fraction builder with independently editable numerator and denominator; LaTeX input for a basic subset.
+- Print-to-PDF workflow using the browser's A4 print dialog.
+- PWA manifest and service worker for install/offline app shell.
 
-Open the GitHub Pages site in Android Chrome and use Install app / Add to Home screen. The first visit must be online to cache the application.
+## Deploy on GitHub Pages
+Repository Settings → Pages → Build and deployment → GitHub Actions. The included workflow deploys the repository root.
 
-Limitations: font variation is simulated with small layout perturbations, not true alternate glyph shapes or contextual joins. Math parsing is a lightweight subset of LaTeX; nested expressions are not a full TeX implementation. Uploaded font files remain in IndexedDB and are not bundled in profile JSON. PDF pages are raster images.
+## Android
+Open the published Pages URL in Chrome, then choose Install app / Add to Home screen. Open once while online to cache the app shell.
 
-No document or font data is uploaded by the app.
+## Current limitations
+This is an initial working PWA, not a full typesetting engine. Handwriting variation controls are partly visual; true per-character alternate glyphs, connected cursive shaping, robust pagination/layout for complex equations, and full LaTeX rendering are not implemented yet. PDF export uses the browser print dialog. Font binaries remain local and are not included in exported profile JSON. The app does not upload documents or fonts.
