@@ -47,3 +47,8 @@
 ## Приватность
 
 Handy не отправляет текст или образцы на сервер. Профиль хранится локально в браузере, пока пользователь сам не экспортирует его.
+
+
+## GitHub Pages
+
+The Pages workflow deploys the app on pushes to `main`. If the first deployment is blocked because Pages is disabled, open **Settings → Pages**, choose **GitHub Actions** as the build source, save, and rerun the `Deploy Handy to GitHub Pages` workflow.
