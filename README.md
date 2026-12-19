@@ -1,54 +1,11 @@
 # Handy
 
-**Handy** — локальный генератор рукописных документов. Это ранний рабочий прототип: образцы почерка сохраняются в браузере, а документы собираются в PDF формата A4.
+Russian-first mobile PWA for handwritten-style A4 documents.
 
-## Быстрый запуск
+Features: paste/type text, import TXT, upload multiple local TTF/OTF/WOFF2 fonts, handwriting controls, visual fraction builder and lightweight LaTeX input, multi-page PDF export, local profiles, Android PWA install and offline app shell.
 
-### Windows
-1. Установи Python 3 (если ещё не установлен).
-2. Открой папку проекта.
-3. Запусти `run.bat`.
-4. Открой http://localhost:8000.
+Open the GitHub Pages site in Android Chrome and use Install app / Add to Home screen. The first visit must be online to cache the application.
 
-### Android
-Можно открыть опубликованную GitHub Pages-версию в браузере. Для теста с компьютера в одной Wi-Fi сети запусти сервер на ПК и открой на телефоне `http://IP-КОМПЬЮТЕРА:8000`.
+Limitations: font variation is simulated with small layout perturbations, not true alternate glyph shapes or contextual joins. Math parsing is a lightweight subset of LaTeX; nested expressions are not a full TeX implementation. Uploaded font files remain in IndexedDB and are not bundled in profile JSON. PDF pages are raster images.
 
-### Без Python
-Можно открыть `index.html` напрямую в современном браузере. Для надёжной работы рекомендуется локальный HTTP-сервер.
-
-## Что уже работает
-
-- Редактор текста на русском языке.
-- Предпросмотр листа A4.
-- Бумага в клетку 5×5 мм, в линейку 8 мм или чистая.
-- Настройка размера букв, интервала, полей, цвета и степени вариативности.
-- Ручное создание вариантов символов пальцем или мышью.
-- Автосохранение образцов в localStorage.
-- Многостраничный PDF для печати (растровая страница 200 DPI).
-- Экспорт и импорт профиля почерка в JSON.
-- Печатный бланк символов.
-
-## Честные ограничения прототипа
-
-- Варианты символов сейчас рисуются вручную в браузере. Фотографии заполненного бумажного бланка пока не распознаются автоматически.
-- Необученные символы отображаются системным рукописным шрифтом браузера.
-- Экспорт TTF/OTF пока не реализован. Основной формат профиля — JSON; он сохраняет штрихи и варианты, включая то, что обычный шрифт не умеет передать контекстные соединения.
-- Профиль хранится в браузере на устройстве. Для переноса используй экспорт JSON.
-- В PDF используется растровая страница 200 DPI, поэтому линии и почерк печатаются достаточно чётко, но это пока не векторный PDF.
-
-## Дальнейшие шаги
-
-1. Импорт фото заполненного шаблона с ручной разметкой и кадрированием ячеек.
-2. Умное выравнивание букв по базовой линии и нормализация размера.
-3. Контекстные варианты соединений букв.
-4. Улучшение реалистичности нажима, скорости и естественных переходов.
-5. Экспорт шрифта TTF/OTF как дополнительная возможность.
-
-## Приватность
-
-Handy не отправляет текст или образцы на сервер. Профиль хранится локально в браузере, пока пользователь сам не экспортирует его.
-
-
-## GitHub Pages
-
-The Pages workflow deploys the app on pushes to `main`. If the first deployment is blocked because Pages is disabled, open **Settings → Pages**, choose **GitHub Actions** as the build source, save, and rerun the `Deploy Handy to GitHub Pages` workflow.
+No document or font data is uploaded by the app.
